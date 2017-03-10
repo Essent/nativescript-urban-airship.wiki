@@ -37,7 +37,7 @@ class DeepLinkActivity extends android.app.Activity {
         const intentData = intent.getData();
         let path = intentData.getPath();
 
-        // check deeplink path
+        // check deeplink path (your implementation may vary)
         if (path && path !== '/' && path !== '') {
             // remove prefix slash and save to settings
             path = path.slice(1);
@@ -47,7 +47,7 @@ class DeepLinkActivity extends android.app.Activity {
         // handle deep links when app isn't yet started
         const started = ad.getApplication().getMainStarted();
         if (!started) {
-            const mainIntent = new android.content.Intent(this, com.tns.YourApplication.class);
+            const mainIntent = new android.content.Intent(this, com.tns.YourApplication.class); //Uses reflection to check which class content to use
             this.startActivity(mainIntent);
         }
 
@@ -85,6 +85,9 @@ class DeepLinkActivity extends android.app.Activity {
 ```
 
 Update your AndroidManifest.xml file to contain the following credentials
+```xml
+
+```
 
 
 
